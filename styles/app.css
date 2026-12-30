@@ -523,7 +523,7 @@ input {
   }
 
   .card {
-    padding: 16px;
+    padding: 14px;
   }
 
   .filter-form {
@@ -650,10 +650,6 @@ input {
     gap: 12px;
   }
 
-  #view-both .card {
-    padding: 14px;
-  }
-
   #view-both .card-head {
     margin-bottom: 12px;
   }
@@ -662,11 +658,11 @@ input {
     max-height: 360px;
   }
 
-  #table-both .center-table {
+  .table-wrap .center-table {
     font-size: 0.72rem;
   }
 
-  #table-both .center-table thead th {
+  .table-wrap .center-table thead th {
     padding: 7px 5px;
     font-size: 0.58rem;
     letter-spacing: 0.02em;
@@ -674,7 +670,7 @@ input {
     white-space: normal;
   }
 
-  #table-both .center-table tbody td {
+  .table-wrap .center-table tbody td {
     padding: 8px 5px;
   }
 }

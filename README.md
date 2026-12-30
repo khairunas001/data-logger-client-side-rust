@@ -2,6 +2,16 @@
 
 Client-side frontend for the temperature data logger, built with Rust, WebAssembly, and Trunk. This replaces the previous React frontend with a lightweight implementation and no UI framework.
 
+## Preview
+
+### Desktop
+
+![Desktop view](docs/screenshot-desktop.png)
+
+### Mobile
+
+<img src="docs/screenshot-mobile.png" width="300" alt="Mobile view with hamburger navigation">
+
 ## Features
 
 - Live Process Value and Set Value with a UTC+7 (WIB) clock
