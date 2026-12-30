@@ -12,10 +12,14 @@ Client-side frontend for the temperature data logger, built with Rust, WebAssemb
 
 <img src="docs/screenshot-mobile.png" width="300" alt="Mobile view with hamburger navigation">
 
+### Time zone search
+
+![Time zone search by UTC offset](docs/screenshot-timezone-search.png)
+
 ## Features
 
 - Live Process Value and Set Value with a clock in the selected time zone
-- Time zone picker (Auto/browser, UTC, or any IANA time zone) persisted in the browser
+- Searchable time zone picker: type a city or IANA zone name (`Jakarta`, `Tokyo`) or an offset (`UTC+7`), with fixed-offset options and keyboard navigation; persisted in the browser
 - Latest 30 readings in a table, displayed in the selected time zone
 - Temperature chart rendered as SVG directly from Rust
 - Combined Chart & Table view
@@ -35,6 +39,7 @@ Client-side frontend for the temperature data logger, built with Rust, WebAssemb
 - The frontend formats the clock, tables, chart labels, and history results in the selected time zone using `Intl.DateTimeFormat`.
 - History filters are entered in the selected local time zone and converted to ISO 8601 UTC before calling the API.
 - The selected time zone is stored in `localStorage` under `datalogger_timezone`; `Auto` follows the browser time zone.
+- The picker matches zone names, common aliases (for example `WIB` or `EST`), and UTC/GMT offsets such as `UTC+7` or `UTC-8`. Selecting an offset uses a fixed offset that does not observe daylight saving.
 
 ## Run with Docker
 

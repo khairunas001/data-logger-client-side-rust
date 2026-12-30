@@ -41,7 +41,7 @@ impl View {
 pub fn run_app() -> Result<(), JsValue> {
     console_error_panic_hook::set_once();
 
-    timezone::init_select();
+    timezone::init_picker();
 
     let active_view = Rc::new(Cell::new(View::Table));
     let latest_logs = Rc::new(RefCell::new(Vec::<LogEntry>::new()));

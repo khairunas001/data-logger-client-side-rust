@@ -19,12 +19,15 @@
           <p class="brand-sub">Temperature controller interfacing and real-time monitoring</p>
         </div>
       </div>
-      <label class="timezone-picker" for="timezone-select">
-        <span class="timezone-picker-label">Time zone</span>
-        <select id="timezone-select" aria-label="Display time zone">
-          <option value="auto">Auto</option>
-        </select>
-      </label>
+      <div class="timezone-picker">
+        <label class="timezone-picker-label" for="timezone-search">Time zone</label>
+        <div id="timezone-combo" class="timezone-combo">
+          <input id="timezone-select" type="hidden" value="auto" />
+          <input id="timezone-search" class="timezone-search" type="text" role="combobox" aria-label="Search time zone" aria-autocomplete="list" aria-expanded="false" aria-controls="timezone-list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search city or UTC+7" />
+          <span class="timezone-caret" aria-hidden="true"></span>
+          <div id="timezone-list" class="timezone-list" role="listbox" hidden></div>
+        </div>
+      </div>
     </header>
 
     <main class="dashboard">

@@ -22,10 +22,10 @@ features = [
   "Element",
   "HtmlElement",
   "HtmlInputElement",
-  "HtmlSelectElement",
   "HtmlAnchorElement",
   "Storage",
   "Event",
+  "KeyboardEvent",
   "EventTarget",
   "Node",
 ]
