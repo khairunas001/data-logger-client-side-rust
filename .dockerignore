@@ -1,0 +1,6 @@
+.git
+dist
+target
+.env
+Dockerfile
+docker-compose.yml

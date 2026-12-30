@@ -1,0 +1,18 @@
+name: skripsi-datalogger-frontend-rust
+
+services:
+  web:
+    build:
+      context: .
+    image: skripsi-datalogger-frontend-rust:local
+    container_name: skripsi-datalogger-frontend-rust
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${WEB_BIND_IP:-0.0.0.0}:${WEB_PORT:-9000}:80"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

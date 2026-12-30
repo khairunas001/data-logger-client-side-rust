@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Temperature Data Logger</title>
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+  <link data-trunk rel="css" href="styles/app.css" />
+  <link data-trunk rel="rust" data-wasm-opt="0" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">DL</div>
+        <div>
+          <h1 class="brand-title">Data Logger</h1>
+          <p class="brand-sub">Temperature controller interfacing and real-time monitoring</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="status-strip" aria-label="Live values">
+        <div class="status-item" aria-live="polite">
+          <span class="status-label">Current Time (UTC+7)</span>
+          <div class="status-reading">
+            <strong id="clock-time" class="status-clock">--:--:--</strong>
+            <span id="clock-date" class="status-date">--/--/----</span>
+          </div>
+        </div>
+        <div class="status-item">
+          <span class="status-label"><span class="status-dot" aria-hidden="true"></span>Process Value</span>
+          <div id="pv-box" class="status-value">--</div>
+        </div>
+        <div class="status-item">
+          <span class="status-label"><span class="status-dot" aria-hidden="true"></span>Set Value</span>
+          <div id="sv-box" class="status-value">--</div>
+        </div>
+      </section>
+
+      <nav id="navbar" class="navbar" aria-label="View navigation">
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+          <span id="nav-current" class="nav-toggle-label">Table</span>
+          <span class="nav-toggle-caret" aria-hidden="true"></span>
+        </button>
+        <div id="nav-menu" class="nav-menu">
+          <button id="btn-table" class="nav-tab active" data-view="table">Table</button>
+          <button id="btn-chart" class="nav-tab" data-view="chart">Chart</button>
+          <button id="btn-both" class="nav-tab" data-view="both">Chart &amp; Table</button>
+          <button id="btn-get" class="nav-tab" data-view="get-loggers">Get Loggers</button>
+        </div>
+      </nav>
+
+      <div class="content">
+        <section id="view-table">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Latest Readings</h2>
+                <p>Last 30 readings · refreshed every second</p>
+              </div>
+              <span class="badge">Live</span>
+            </div>
+            <div id="table-single" class="table-wrap"></div>
+          </article>
+        </section>
+
+        <section id="view-chart" hidden>
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Temperature Chart</h2>
+                <p>Temperature changes over recorded time</p>
+              </div>
+              <span class="badge badge-muted">Last 30 readings</span>
+            </div>
+            <div id="chart-single" class="chart-wrap"></div>
+          </article>
+        </section>
+
+        <section id="view-both" hidden>
+          <div class="both-grid">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Temperature Chart</h2>
+                  <p>Temperature changes over time</p>
+                </div>
+              </div>
+              <div id="chart-both" class="chart-wrap"></div>
+            </article>
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Latest Readings</h2>
+                  <p>Last 30 readings</p>
+                </div>
+              </div>
+              <div id="table-both" class="table-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="view-get-loggers" hidden>
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Get Loggers</h2>
+                <p>Filter history by date and time range</p>
+              </div>
+            </div>
+            <form id="range-form" class="filter-form">
+              <div class="field">
+                <label for="tanggal">Date</label>
+                <input type="date" id="tanggal" name="tanggal" required />
+              </div>
+              <div class="field">
+                <label for="waktu-awal">Start Time</label>
+                <input type="time" id="waktu-awal" name="waktu_awal" required />
+              </div>
+              <div class="field">
+                <label for="waktu-akhir">End Time</label>
+                <input type="time" id="waktu-akhir" name="waktu_akhir" required />
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Show Data</button>
+                <button id="download-json" type="button" class="btn btn-secondary">Download JSON</button>
+              </div>
+            </form>
+            <p id="range-status" class="status-text"></p>
+            <div id="range-result" class="table-wrap"></div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
