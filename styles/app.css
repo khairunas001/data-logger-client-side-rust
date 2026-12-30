@@ -695,6 +695,10 @@ input {
   }
 
   .navbar {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 10px;
+    z-index: 35;
     margin-bottom: 16px;
   }
 
@@ -708,6 +712,7 @@ input {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
+    box-shadow: 0 4px 14px rgba(16, 24, 40, 0.10);
     cursor: pointer;
     font-size: 0.9rem;
     font-weight: 600;
