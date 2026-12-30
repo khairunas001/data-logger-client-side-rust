@@ -1,12 +1,14 @@
 use web_sys::Element;
 
 use crate::dom::{append, by_id, clear, document, el};
+use crate::timezone;
 use crate::types::LogEntry;
 
 pub fn render_table(container_id: &str, loggers: &[LogEntry]) {
     let doc = document();
     let container = by_id(container_id);
     clear(&container);
+    let zone = timezone::selected_zone();
 
     let table = el(&doc, "table", Some("center-table"), None);
     let thead = el(&doc, "thead", None, None);
@@ -26,11 +28,17 @@ pub fn render_table(container_id: &str, loggers: &[LogEntry]) {
         append(&tbody, &row);
     } else {
         for entry in loggers {
+            let local = timezone::format_entry(entry, &zone);
             let row = el(&doc, "tr", None, None);
-            append(&row, &el(&doc, "td", None, Some(&entry.tanggal)));
+            append(&row, &el(&doc, "td", None, Some(&local.date)));
             append(
                 &row,
-                &el(&doc, "td", None, Some(&format!("{} WIB", entry.waktu))),
+                &el(
+                    &doc,
+                    "td",
+                    None,
+                    Some(&format!("{} {}", local.time, local.offset)),
+                ),
             );
             append(
                 &row,
@@ -49,6 +57,7 @@ pub fn render_table(container_id: &str, loggers: &[LogEntry]) {
 
 pub fn render_result_table(container: &Element, logs: &[LogEntry]) {
     let doc = document();
+    let zone = timezone::selected_zone();
     let table = el(&doc, "table", Some("center-table"), None);
     let thead = el(&doc, "thead", None, None);
     let head_row = el(&doc, "tr", None, None);
@@ -60,11 +69,12 @@ pub fn render_result_table(container: &Element, logs: &[LogEntry]) {
 
     let tbody = el(&doc, "tbody", None, None);
     for entry in logs {
+        let local = timezone::format_entry(entry, &zone);
         let row = el(&doc, "tr", None, None);
         let values = [
             entry.id.to_string(),
-            entry.tanggal.clone(),
-            entry.waktu.clone(),
+            local.date,
+            format!("{} {}", local.time, local.offset),
             entry.suhu.to_string(),
             entry.sv.to_string(),
         ];

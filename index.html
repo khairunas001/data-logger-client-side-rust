@@ -19,12 +19,18 @@
           <p class="brand-sub">Temperature controller interfacing and real-time monitoring</p>
         </div>
       </div>
+      <label class="timezone-picker" for="timezone-select">
+        <span class="timezone-picker-label">Time zone</span>
+        <select id="timezone-select" aria-label="Display time zone">
+          <option value="auto">Auto</option>
+        </select>
+      </label>
     </header>
 
     <main class="dashboard">
       <section class="status-strip" aria-label="Live values">
         <div class="status-item" aria-live="polite">
-          <span class="status-label">Current Time (UTC+7)</span>
+          <span id="clock-label" class="status-label">Current Time (UTC)</span>
           <div class="status-reading">
             <strong id="clock-time" class="status-clock">--:--:--</strong>
             <span id="clock-date" class="status-date">--/--/----</span>

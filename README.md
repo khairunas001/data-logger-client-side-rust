@@ -14,11 +14,12 @@ Client-side frontend for the temperature data logger, built with Rust, WebAssemb
 
 ## Features
 
-- Live Process Value and Set Value with a UTC+7 (WIB) clock
-- Latest 30 readings in a table
+- Live Process Value and Set Value with a clock in the selected time zone
+- Time zone picker (Auto/browser, UTC, or any IANA time zone) persisted in the browser
+- Latest 30 readings in a table, displayed in the selected time zone
 - Temperature chart rendered as SVG directly from Rust
 - Combined Chart & Table view
-- History filter by date and time range with JSON download
+- History filter by local date and time range (converted to UTC for the API) with JSON download
 - Responsive layout with mobile hamburger navigation
 - Consistent solid color palette, custom favicon
 
@@ -27,6 +28,13 @@ Client-side frontend for the temperature data logger, built with Rust, WebAssemb
 - Rust, `wasm-bindgen`, `web-sys`, `gloo-net`, `gloo-timers`, `serde`
 - Trunk v0.22.3 for WASM bundling
 - Nginx Alpine runtime with `/api/*` reverse proxy to the backend
+
+## Time handling
+
+- The backend stores timestamps in UTC (`recorded_at`, PostgreSQL `TIMESTAMPTZ`).
+- The frontend formats the clock, tables, chart labels, and history results in the selected time zone using `Intl.DateTimeFormat`.
+- History filters are entered in the selected local time zone and converted to ISO 8601 UTC before calling the API.
+- The selected time zone is stored in `localStorage` under `datalogger_timezone`; `Auto` follows the browser time zone.
 
 ## Run with Docker
 
@@ -43,6 +51,7 @@ The app is served on port `9000` by default. Nginx proxies `/api/*` to the backe
 index.html          HTML shell and view containers
 styles/app.css      Responsive dashboard styles
 src/lib.rs          App entry point, view switching, polling loop
+src/timezone.rs     Time zone picker, display formatting, local-to-UTC conversion
 src/api.rs          Backend API client
 src/views/          Table, chart, current values, and Get Loggers views
 Dockerfile          Multi-stage Rust/WASM build + Nginx runtime

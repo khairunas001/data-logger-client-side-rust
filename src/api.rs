@@ -44,16 +44,11 @@ pub async fn fetch_current() -> Result<Option<LogEntry>, String> {
         .next())
 }
 
-pub async fn fetch_range(
-    tanggal: &str,
-    waktu_awal: &str,
-    waktu_akhir: &str,
-) -> Result<Vec<LogEntry>, String> {
+pub async fn fetch_range(start_iso: &str, end_iso: &str) -> Result<Vec<LogEntry>, String> {
     let path = format!(
-        "/loggers/logs-by-date-and-time-range?tanggal={}&waktu_awal={}&waktu_akhir={}",
-        encode(tanggal),
-        encode(waktu_awal),
-        encode(waktu_akhir)
+        "/loggers/logs-by-date-and-time-range?start={}&end={}",
+        encode(start_iso),
+        encode(end_iso)
     );
     fetch_entries(&path).await
 }

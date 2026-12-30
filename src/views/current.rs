@@ -1,6 +1,5 @@
-use wasm_bindgen::JsValue;
-
 use crate::dom::{by_id, set_text};
+use crate::timezone;
 use crate::types::LogEntry;
 
 pub fn render_current(entry: Option<&LogEntry>) {
@@ -26,23 +25,23 @@ pub fn render_current(entry: Option<&LogEntry>) {
 }
 
 pub fn render_clock() {
-    // WIB selalu UTC+7, tanpa DST.
-    let wib_ms = js_sys::Date::now() + 7.0 * 3_600_000.0;
-    let now = js_sys::Date::new(&JsValue::from_f64(wib_ms));
+    let zone = timezone::selected_zone();
+    let parts = timezone::format_ms(js_sys::Date::now(), &zone);
 
-    let time = format!(
-        "{:02}:{:02}:{:02}",
-        now.get_utc_hours(),
-        now.get_utc_minutes(),
-        now.get_utc_seconds()
-    );
-    let date = format!(
-        "{:02}/{:02}/{}",
-        now.get_utc_date(),
-        now.get_utc_month() + 1,
-        now.get_utc_full_year()
-    );
+    let date_display = if parts.date.len() == 10 {
+        format!(
+            "{}/{}/{}",
+            &parts.date[8..10],
+            &parts.date[5..7],
+            &parts.date[0..4]
+        )
+    } else {
+        parts.date.clone()
+    };
 
-    set_text(&by_id("clock-time"), &time);
-    set_text(&by_id("clock-date"), &date);
+    set_text(&by_id("clock-time"), &parts.time);
+    set_text(&by_id("clock-date"), &date_display);
+    if let Some(label) = crate::dom::document().get_element_by_id("clock-label") {
+        set_text(&label, &format!("Current Time ({})", parts.offset));
+    }
 }

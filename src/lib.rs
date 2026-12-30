@@ -1,5 +1,6 @@
 mod api;
 mod dom;
+mod timezone;
 mod types;
 mod views;
 
@@ -40,11 +41,14 @@ impl View {
 pub fn run_app() -> Result<(), JsValue> {
     console_error_panic_hook::set_once();
 
+    timezone::init_select();
+
     let active_view = Rc::new(Cell::new(View::Table));
     let latest_logs = Rc::new(RefCell::new(Vec::<LogEntry>::new()));
+    let query_state = get_loggers::init();
 
     bind_nav(&active_view, &latest_logs);
-    get_loggers::init();
+    bind_timezone(&active_view, &latest_logs, &query_state);
 
     current::render_clock();
     show_view(View::Table, &active_view);
@@ -134,6 +138,28 @@ fn bind_nav(active_view: &Rc<Cell<View>>, latest_logs: &Rc<RefCell<Vec<LogEntry>
         .add_event_listener_with_callback("click", outside_handler.as_ref().unchecked_ref())
         .expect("failed to attach outside click listener");
     outside_handler.forget();
+}
+
+fn bind_timezone(
+    active_view: &Rc<Cell<View>>,
+    latest_logs: &Rc<RefCell<Vec<LogEntry>>>,
+    query_state: &Rc<RefCell<get_loggers::QueryState>>,
+) {
+    let select = by_id("timezone-select");
+    let active = Rc::clone(active_view);
+    let logs = Rc::clone(latest_logs);
+    let query = Rc::clone(query_state);
+    let handler = Closure::<dyn FnMut(Event)>::wrap(Box::new(move |_event: Event| {
+        let selection = timezone::select_value();
+        timezone::save_selection(&selection);
+        current::render_clock();
+        render_active_view(active.get(), &logs.borrow());
+        get_loggers::rerender(&query);
+    }));
+    select
+        .add_event_listener_with_callback("change", handler.as_ref().unchecked_ref())
+        .expect("failed to attach timezone listener");
+    handler.forget();
 }
 
 fn set_menu_open(open: bool) {

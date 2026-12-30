@@ -1,6 +1,7 @@
 use web_sys::{Document, Element};
 
 use crate::dom::{append, by_id, clear, document};
+use crate::timezone;
 use crate::types::LogEntry;
 
 const SVG_NS: &str = "http://www.w3.org/2000/svg";
@@ -95,6 +96,7 @@ pub fn render_chart(container_id: &str, loggers: &[LogEntry]) {
     let container = by_id(container_id);
     clear(&container);
     let layout = layout_for(&container);
+    let zone = timezone::selected_zone();
 
     let svg = svg_el(&doc, "svg");
     svg.set_attribute("viewBox", &format!("0 0 {} {}", layout.width, layout.height))
@@ -230,7 +232,7 @@ pub fn render_chart(container_id: &str, loggers: &[LogEntry]) {
             &svg,
             &svg_text(
                 &doc,
-                &short_time(&series[idx].waktu),
+                &short_time(&timezone::format_entry(series[idx], &zone).time),
                 x_of(idx),
                 top + plot_h + layout.x_label_gap,
                 anchor,
@@ -245,7 +247,10 @@ pub fn render_chart(container_id: &str, loggers: &[LogEntry]) {
         &svg,
         &svg_text(
             &doc,
-            "Western Indonesia Time (UTC+7)",
+            &format!(
+                "Time ({})",
+                timezone::format_ms(js_sys::Date::now(), &zone).offset
+            ),
             left + plot_w / 2.0,
             layout.height - 10.0,
             "middle",
